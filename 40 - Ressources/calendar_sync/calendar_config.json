@@ -1,0 +1,9 @@
+{
+  "calendar_ids": ["primary"],
+  "days_ahead": 14,
+  "timezone": "Europe/Paris",
+  "include_all_day": true,
+  "include_location": true,
+  "include_description": false,
+  "max_description_chars": 220
+}

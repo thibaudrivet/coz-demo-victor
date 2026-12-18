@@ -1,0 +1,90 @@
+formulas:
+  PDF: if(file(file.links[0]).path.contains(".pdf"),link(file.links[0],"🟢 PDF"),"🟥 NO PDF")
+  Reading: |
+    if(file.properties.readingStatus  == NULL,"🟥 Not read",if(file.properties.readingStatus  == "Reading","⌛ ","✅ ")+file.properties.readingStatus)
+properties:
+  formula.Reading:
+    displayName: Reading Status
+views:
+  - type: table
+    name: Notes de biblio
+    filters:
+      and:
+        - file.path.startsWith("Bibliographie/Notes")
+    order:
+      - formula.Reading
+      - title
+      - author
+      - year
+      - formula.PDF
+      - file.name
+      - document_type
+      - tags
+    sort:
+      - property: file.name
+        direction: DESC
+      - property: title
+        direction: ASC
+      - property: author
+        direction: ASC
+      - property: formula.Reading
+        direction: ASC
+      - property: year
+        direction: ASC
+      - property: authors
+        direction: ASC
+    image: note.cover
+    imageFit: ""
+    cardSize: 220
+    imageAspectRatio: 0.75
+    columnSize:
+      formula.Reading: 150
+      note.title: 331
+      note.author: 151
+      formula.PDF: 70
+      file.name: 193
+      note.document_type: 96
+  - type: table
+    name: Papiers
+    filters:
+      and:
+        - file.path.startsWith("Bibliographie/Documents")
+    order:
+      - file.name
+      - file.ctime
+    cardSize: 200
+    image: file.file
+    imageFit: contain
+    columnSize:
+      file.name: 522
+  - type: cards
+    name: Figures
+    filters:
+      and:
+        - filetype == "figure"
+    image: note.cover
+  - type: table
+    name: Carnet de bord
+    filters:
+      and:
+        - filetype == "logbook"
+        - file.name != "template"
+    order:
+      - file.name
+      - summary
+      - clockin_time
+      - clockout_time
+      - hours_worked
+      - satisfaction
+      - mood
+      - energy
+    sort:
+      - property: file.name
+        direction: DESC
+      - property: hours_worked
+        direction: ASC
+      - property: clockin_time
+        direction: DESC
+    columnSize:
+      file.name: 193
+      note.summary: 349

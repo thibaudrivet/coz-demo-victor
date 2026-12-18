@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "zotero": {
+      "command": "zotero-mcp",
+      "env": {
+        "ZOTERO_LOCAL": "true",
+        "ZOTERO_LIBRARY_TYPE": "user"
+      }
+    },
+    "pdf-highlighter": {
+      "command": "python",
+      "args": ["40 - Ressources/pdf_highlight_mcp/server.py"],
+      "env": {
+        "VAULT_PATH": "."
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "obsidian-vault": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "C:\CHEMIN\VERS\LE\VAULT"]
+    },
+    "zotero": {
+      "command": "zotero-mcp",
+      "env": { "ZOTERO_LOCAL": "true", "ZOTERO_LIBRARY_TYPE": "user" }
+    },
+    "pdf-highlighter": {
+      "command": "python",
+      "args": ["C:\CHEMIN\VERS\LE\VAULT\40 - Ressources\pdf_highlight_mcp\server.py"],
+      "env": { "VAULT_PATH": "C:\CHEMIN\VERS\LE\VAULT" }
+    }
+  }
+}

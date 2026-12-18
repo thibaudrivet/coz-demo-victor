@@ -1,0 +1,19 @@
+# Obsidian : état local et binaires de plugins
+.obsidian/workspace*.json
+.obsidian/plugins/
+.obsidian/themes/
+.smart-env/
+.trash/
+
+# Contenu lourd ou personnel
+Bibliographie/Zotero/*
+!Bibliographie/Zotero/all_pdf/
+Bibliographie/Zotero/all_pdf/*
+!Bibliographie/Zotero/all_pdf/.gitkeep
+*.pdf
+
+# Secrets
+credentials.json
+token.json
+.mcp.json
+__pycache__/

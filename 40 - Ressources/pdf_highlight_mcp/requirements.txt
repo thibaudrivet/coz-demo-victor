@@ -1,0 +1,4 @@
+mcp
+pymupdf
+pillow
+pix2tex
