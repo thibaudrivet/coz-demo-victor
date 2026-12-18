@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
 
 def main() -> int:
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Vérifie une installation COZ v2.")
     parser.add_argument("vault_path", help="Chemin du vault Obsidian/COZ")
     args = parser.parse_args()
